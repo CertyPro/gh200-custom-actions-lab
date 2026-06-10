@@ -1,0 +1,8 @@
+{
+  "name": "certy-greeting-js-action",
+  "version": "1.0.0",
+  "description": "A dependency-free JavaScript GitHub Action for GH-200.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Certy (Coded Vision Design)"
+}

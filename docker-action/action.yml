@@ -1,0 +1,20 @@
+# A Docker container action: runs inside a container you define. Useful when your
+# action needs specific tools or a specific OS. Linux runners only.
+name: "Certy Greeting (Docker)"
+description: "Greets a name from inside a Docker container action."
+
+inputs:
+  name:
+    description: "Name to greet"
+    required: false
+    default: "Certy learner"
+
+outputs:
+  message:
+    description: "The greeting message"
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+  args:
+    - ${{ inputs.name }}

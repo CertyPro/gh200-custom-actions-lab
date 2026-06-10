@@ -1,0 +1,25 @@
+# A composite action: built from other workflow steps, no separate runtime.
+# The simplest kind of custom action and a common exam topic.
+name: "Certy Greeting (composite)"
+description: "Prints a GH-200 lab greeting and returns it as an output."
+
+inputs:
+  name:
+    description: "Name to greet"
+    required: true
+    default: "Certy learner"
+
+outputs:
+  message:
+    description: "The greeting message"
+    value: ${{ steps.greet.outputs.message }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: greet
+      shell: bash
+      run: |
+        message="Hello ${{ inputs.name }} from a composite action"
+        echo "$message"
+        echo "message=$message" >> "$GITHUB_OUTPUT"

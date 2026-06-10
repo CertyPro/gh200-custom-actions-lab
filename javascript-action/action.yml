@@ -1,0 +1,18 @@
+# A JavaScript action: runs an index.js on the runner's Node. This one is written
+# dependency-free so there is no node_modules to commit or bundle.
+name: "Certy Greeting (JavaScript)"
+description: "Greets a name from a JavaScript action and returns the message."
+
+inputs:
+  name:
+    description: "Name to greet"
+    required: false
+    default: "Certy learner"
+
+outputs:
+  message:
+    description: "The greeting message"
+
+runs:
+  using: "node20"
+  main: "index.js"

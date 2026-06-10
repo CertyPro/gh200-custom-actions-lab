@@ -1,0 +1,23 @@
+name: Test Docker action
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: greet
+        uses: ./docker-action
+        with:
+          name: GH-200
+      - name: Check the output
+        run: |
+          echo "Action returned: ${{ steps.greet.outputs.message }}"
+          test -n "${{ steps.greet.outputs.message }}"
