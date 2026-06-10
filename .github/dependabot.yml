@@ -1,0 +1,14 @@
+# Keep GitHub Actions and the JavaScript action's npm deps up to date. Domain 5.0.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/javascript-action"
+    schedule:
+      interval: "weekly"
